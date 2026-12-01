@@ -8,6 +8,10 @@ let avatarIndex = 2;
 
 themeToggle.addEventListener('click', () => {
   // TODO: Toggle a data-theme value on document.documentElement.
+  darkMode = !darkMode; // Toggle this global "flag"
+  document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+  // <html data-theme='dark'>
+  themeToggle.textContent = darkMode ? 'Use Light Theme' : 'Use Dark Theme';
 });
 
 avatarDemo.addEventListener('click', () => {
