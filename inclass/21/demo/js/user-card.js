@@ -1,5 +1,8 @@
 const template = document.createElement('template');
 
+// We could use document.createElement() calls to build the HTML,
+// but since we have complete control over the content in this
+// module, using .innerHTML to set the structure is quite acceptable.
 template.innerHTML = `
   <style>
     .card {
@@ -44,7 +47,23 @@ template.innerHTML = `
 `;
 
 // TODO: Create a UserCard class that extends HTMLElement.
-// TODO: Attach an open shadow root in the constructor.
-// TODO: Clone the template content and append it to the shadow root.
-// TODO: Read the avatar attribute and use it as the image src.
+class UserCard extends HTMLElement {
+  constructor() {
+    super(); // call the constructor of the parent class - HTMLElement
+    // TODO: Attach an open shadow root in the constructor.
+    const shadow = this.attachShadow({ mode: 'open' }); // Our DOM is "open" for querying elements inside our component
+    // TODO: Clone the template content and append it to the shadow root.
+    const content = template.content.cloneNode(true);
+    // TODO: Read the avatar attribute and use it as the image src.
+    const image = content.querySelector('img');
+    const name = this.querySelector('[slot="name"]')?.textContent ?? 'user';
+
+    image.src = this.getAttribute('avatar') || 'assets/avatars/avatar.png';
+    image.alt = `Profile photo for ${name}`;
+
+    shadow.append(content);
+  }
+}
 // TODO: Register the custom element with customElements.define('user-card', UserCard).
+customElements.define('user-card', UserCard);
+// Whenever you see <user-card> element, then instantiate the UserCard class
