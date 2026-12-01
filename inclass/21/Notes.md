@@ -36,3 +36,15 @@ Useful references:
 - <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements" target="_blank">Using Custom Elements</a>
 - <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM" target="_blank">Using the Shadow DOM</a>
 - <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots" target="_blank">Using Templates and Slots</a>
+
+----
+
+## Our `<user-card>`
+
+The first approach of setting the `<img>` attributes in the `constructor()` function worked well for any `<user-card>` that was *declaratively* placed in our DOM by the HTML. But it didn't work for a *programmatically* inserted `<user-card>`.
+
+![alt text](image.png)
+
+The trick is to use the `observedAttributes` and `attributedChangedCallback` to do the rendering of the images *after* the custom element has been appended to the DOM.
+
+![alt text](image-1.png)

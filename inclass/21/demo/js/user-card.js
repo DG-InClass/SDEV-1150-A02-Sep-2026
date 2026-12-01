@@ -48,6 +48,7 @@ template.innerHTML = `
 
 // TODO: Create a UserCard class that extends HTMLElement.
 class UserCard extends HTMLElement {
+  // A constructor runs only once, when the object is first created
   constructor() {
     super(); // call the constructor of the parent class - HTMLElement
     // TODO: Attach an open shadow root in the constructor.
@@ -55,13 +56,30 @@ class UserCard extends HTMLElement {
     // TODO: Clone the template content and append it to the shadow root.
     const content = template.content.cloneNode(true);
     // TODO: Read the avatar attribute and use it as the image src.
+    this.image = content.querySelector('img');
+    this.image.src = 'assets/avatars/avatar.png';
+    this.image.alt = 'Profile photo for user';
+    /* this logic has "moved" to the attributeChangedCallback
     const image = content.querySelector('img');
     const name = this.querySelector('[slot="name"]')?.textContent ?? 'user';
 
     image.src = this.getAttribute('avatar') || 'assets/avatars/avatar.png';
     image.alt = `Profile photo for ${name}`;
+    */
 
     shadow.append(content);
+  }
+
+  static get observedAttributes() {
+    return ['avatar'];
+  }
+
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'avatar' && oldValue !== newValue) {
+      this.image.src = newValue || 'assets/avatars/avatar.png';
+      let name = this.querySelector('[slot="name"]')?.textContent ?? 'user';
+      this.image.alt = `Profile photo for ${name}`;
+    }
   }
 }
 // TODO: Register the custom element with customElements.define('user-card', UserCard).
