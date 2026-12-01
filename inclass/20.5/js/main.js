@@ -10,7 +10,7 @@ document.querySelector('button').addEventListener('click', (evt) => {
     const box = new Rectangle(h, w);
     
     shapes.push(box);
-    console.log('box created:', box);
+    console.log('box created:', box, `has an area of ${box.area}`);
     box.report(); // call my method/function of my Rectangle instance
     document.getElementById('box-count').innerText = `There are ${Rectangle.count} boxes so far.`;
 

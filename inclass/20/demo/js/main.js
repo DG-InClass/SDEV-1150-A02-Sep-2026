@@ -51,9 +51,23 @@ function synthesizeCatalog(books, authors, reviews) {
 }
 
 function renderCatalog(catalog) {
+  bookList.replaceChildren();
   // TODO: Render one button per book.
-  // TODO: Mark the selected book with aria-current.
-  // TODO: Store the book id in a data attribute.
+  catalog.forEach((book) => {
+    const item = document.createElement('li');
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.innerHTML = `<strong>${book.title}</strong><br><small>${book.authorName} · ${book.reviewCount} reviews</small>`;
+    // TODO: Mark the selected book with aria-current.
+    button.setAttribute('aria-current', String(book.id === selectedBookId));
+    // TODO: Store the book id in a data attribute.
+    button.dataset.bookId = book.id;
+    button.dataset.authorId = book.authorId;
+
+    item.append(button);
+    bookList.append(item);
+  });
 }
 
 async function loadCatalog() {
@@ -69,6 +83,7 @@ async function loadCatalog() {
   const catalog = synthesizeCatalog(books, authors, reviews);
 
   // TODO: Render the catalog and select the first book.
+  renderCatalog(catalog);
   // TODO: Show loading, success, empty, and error states.
 }
 
@@ -85,6 +100,7 @@ async function selectBook(bookId) {
   selectedBookId = bookId;
 
   // TODO: Fetch the selected book, its author, its reviews, its markdown summary, and its jacket image.
+  const book = await fetchJson(buildEndPoint(`/books/${bookId}`));
   // TODO: Use response.text() for markdown and markdown-it to render it.
   // TODO: Use response.blob() and URL.createObjectURL() for the jacket image.
   // TODO: Re-render the catalog so the selected book is marked.
