@@ -63,6 +63,8 @@ template.innerHTML = `
 
 class UserCard extends HTMLElement {
   // TODO: Add private fields for followed state and user data.
+  #followed = false;
+  #user = null;
 
   constructor() {
     super();
@@ -90,20 +92,34 @@ class UserCard extends HTMLElement {
 
   static get observedAttributes() {
     // TODO: Observe attributes that should sync to component state.
-    return [];
+    return ['avatar', 'followed']; // <user-card avatar="..." followed=".." >
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
     // TODO: Sync observed attribute changes to component state.
+    if (oldValue === newValue) {
+      return;
+    }
+
+    if (name === 'avatar' && this.image) {
+      this.image.src = newValue || 'assets/avatars/avatar.png';
+    }
+
+    if (name === 'followed') {
+      this.setFollowed(newValue !== null, false);
+    }
   }
 
   set user(value) {
     // TODO: Store the user object and render the card.
+    // someUserCard.user = userInfo;
+    this.#user = value;
+    this.render();
   }
 
   get user() {
     // TODO: Return the current user object.
-    return null;
+    return this.#user;
   }
 
   get followed() {
@@ -129,6 +145,17 @@ class UserCard extends HTMLElement {
 
   render() {
     // TODO: Render the current user information
+    const user = this.user; // go through the getter for the info
+
+    if(user && this.shadowRoot) {
+      this.setAttribute('user-id', user.id);
+      this.setAttribute('avatar', user.avatar);
+      this.nameElement.textContent = user.name;
+      this.locationElement.textContent = user.location;
+      this.aboutElement.textContent = user.about;
+      this.image.alt = `Profile photo for ${user.name}`;
+      // TODO: Set the button text accordingly
+    }
   }
 }
 

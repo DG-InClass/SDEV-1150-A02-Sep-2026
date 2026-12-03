@@ -10,8 +10,11 @@ function updateFollowCount() {
 
 function renderUser(user) {
   // TODO: Create a <user-card>.
+  const card = document.createElement('user-card');
   // TODO: Set the user property with the user object.
+  card.user = user; // put all the info about the user into the component
   // TODO: Append the card to userList.
+  userList.append(card);
 }
 
 userList.addEventListener('follow-change', () => {
