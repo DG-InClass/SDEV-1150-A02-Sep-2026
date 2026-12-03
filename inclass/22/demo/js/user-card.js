@@ -16,6 +16,18 @@ template.innerHTML = `
     }
       
     /* TODO: Use ::slotted([slot="name"]) to style assigned light-DOM content. */
+    ::slotted([slot="name"]) {
+      display: block;
+      color: var(--card-accent);
+      font-weight: 700;
+    }
+    
+    ::slotted([slot="description"]) {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--card-muted);
+      line-height: 1.4;
+    }
 
     .card {
       display: grid;
@@ -39,7 +51,7 @@ template.innerHTML = `
   </style>
 
   <article class="card" part="card">
-    <img src="" alt="">
+    <img part="avatar" src="" alt="">
     <div>
       <slot name="name">Unknown user</slot>
       <slot name="description">No description provided.</slot>

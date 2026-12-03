@@ -17,4 +17,5 @@ themeToggle.addEventListener('click', () => {
 avatarDemo.addEventListener('click', () => {
   // TODO: Change the avatar attribute to another local avatar path.
   avatarIndex = (avatarIndex + 1) % users.length;
+  avatarDemo.setAttribute('avatar', users[avatarIndex].avatar);
 });
