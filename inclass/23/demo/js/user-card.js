@@ -19,6 +19,12 @@ template.innerHTML = `
       color: #172033;
     }
 
+    :host([followed]) .card {
+      border-color: #0f766e;
+      border-width: 2px;
+      box-shadow: 0 0 0 3px #ccfbf1;
+    }
+
     img {
       width: 72px;
       height: 72px;
@@ -77,17 +83,24 @@ class UserCard extends HTMLElement {
     this.locationElement = content.querySelector('.location');
     this.aboutElement = content.querySelector('.about');
     // TODO: Add our button and bind its handler to this instance
+    this.button = content.querySelector('button');
+    // the following line is to make sure when this event listener runs,
+    // it knows about THIS instance of the <user-card>
+    this.handleButtonClick = this.handleButtonClick.bind(this);
 
     shadow.append(content);
   }
 
   connectedCallback() {
     // TODO: Add the button event listener.
+    this.button.addEventListener('click', this.handleButtonClick);
     // TODO: Render any user data that was set before the element connected.
+    this.render();
   }
 
   disconnectedCallback() {
     // TODO: Remove the button event listener.
+    this.button.removeEventListener('click', this.handleButtonClick);
   }
 
   static get observedAttributes() {
@@ -124,23 +137,41 @@ class UserCard extends HTMLElement {
 
   get followed() {
     // TODO: Return the current followed state.
-    return false;
+    return this.#followed;
   }
 
   follow() {
     // TODO: Set followed state to true.
+    this.setFollowed(true);
   }
 
   unfollow() {
     // TODO: Set followed state to false.
+    this.setFollowed(false);
   }
 
   handleButtonClick() {
     // TODO: Toggle the followed state when the button is clicked.
+    this.setFollowed(!this.followed);
   }
 
   setFollowed(value, emitEvent = true) {
     // TODO: Set the followed state and trigger an event dispatch
+    this.#followed = Boolean(value);
+    this.button.textContent = this.#followed ? 'Following' : 'Follow';
+    this.toggleAttribute('followed', this.#followed);
+
+    if (emitEvent) {
+      // TODO: dispatch a custom event regarding the state change
+      this.dispatchEvent(new CustomEvent('follow-change', {
+        detail: {
+          id: this.user?.id ?? this.getAttribute('user-id') ?? null,
+          followed: this.followed,
+        },
+        bubbles: true, // allows the event to go "up" the DOM tree
+        composed: true, // allows the event to "escape" the shadow DOM
+      }));
+    }
   }
 
   render() {
@@ -155,6 +186,7 @@ class UserCard extends HTMLElement {
       this.aboutElement.textContent = user.about;
       this.image.alt = `Profile photo for ${user.name}`;
       // TODO: Set the button text accordingly
+      this.button.textContent = this.followed ? 'Following' : 'Follow';
     }
   }
 }
